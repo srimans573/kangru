@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-nunito), Arial, sans-serif;
+  --color-oz-sky: #6CB4EE;
+  --color-oz-sand: #F4A460;
+  --color-oz-dirt: #C15B2C;
+  --color-oz-rock: #8B3A1A;
+  --color-oz-bush: #6B8E23;
+}
+
+:root {
+  --background: #FFFBF0; /* Creamy warm white */
+  --foreground: #5D4037;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Parallax Utilities */
+.parallax-wrapper {
+  perspective: 1px;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.parallax-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.layer-base {
+  transform: translateZ(0);
+}
+
+.layer-deep {
+  transform: translateZ(-2px) scale(3);
+}
+
+.layer-mid {
+  transform: translateZ(-1px) scale(2);
+}
+
+.layer-fore {
+  transform: translateZ(-0.5px) scale(1.5);
+}
+
+/* Cloud Animation */
+@keyframes drift-slow {
+  0% { transform: translateX(0%); }
+  50% { transform: translateX(5%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-drift-slow {
+  animation: drift-slow 20s ease-in-out infinite;
+}
+
+/* Grass Sway Animation */
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.animate-sway {
+  animation: sway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Custom Scrollbar for hidden feel */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
